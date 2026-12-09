@@ -39,6 +39,7 @@ obj/
 *.jar
 .antigravity/
 .claude/
+.agents/
 .codex/
 .docker/
 

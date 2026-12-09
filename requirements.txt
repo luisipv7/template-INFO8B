@@ -5,3 +5,6 @@ sqlmodel
 pyjwt           
 python-multipart 
 PyMySQL
+redis
+types-redis
+uvicorn
