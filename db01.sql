@@ -1,25 +1,29 @@
-CREATE DATABASE IF NOT EXISTS `rent-all`
+CREATE DATABASE IF NOT EXISTS `evento`
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
-USE `rent-all`;
+USE `evento`;
 
-CREATE TABLE IF NOT EXISTS users (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  username VARCHAR(50) NOT NULL UNIQUE,
-  hashed_password VARCHAR(255) NOT NULL,
-  role VARCHAR(30) NOT NULL DEFAULT 'admin',
-  is_active BOOLEAN NOT NULL DEFAULT TRUE
+-- Estrutura correspondente ao modelo UsuarioInDB.
+-- IF NOT EXISTS não altera a estrutura de uma tabela já existente.
+CREATE TABLE IF NOT EXISTS usuarios (
+  username VARCHAR(255) NOT NULL PRIMARY KEY,
+  email VARCHAR(255) NULL,
+  full_name VARCHAR(255) NULL,
+  disabled BOOLEAN NOT NULL DEFAULT FALSE,
+  hashed_password VARCHAR(255) NOT NULL
 );
 
-INSERT INTO users (username, hashed_password, role, is_active)
+INSERT INTO usuarios (username, hashed_password, email, full_name, disabled)
 VALUES (
   'admin',
   'pbkdf2_sha256$600000$K5NUReY4sfCrQzbQLYx5jA==$GpH9UhA9tooqUxeNU76S7BMUY9VzcXvIz/b1JiasbiM=',
-  'admin',
-  TRUE
+  NULL,
+  'Administrador',
+  FALSE
 )
 ON DUPLICATE KEY UPDATE
   hashed_password = VALUES(hashed_password),
-  role = VALUES(role),
-  is_active = VALUES(is_active);
+  email = VALUES(email),
+  full_name = VALUES(full_name),
+  disabled = VALUES(disabled);
